@@ -265,3 +265,15 @@ footer {
 .continue-button:hover {
     background-color: #990000;
 }
+
+/* Homepage promotional banner */
+
+.offer-banner {
+    background-color: #bf0000;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin: 20px auto;
+    max-width: 700px;
+}
