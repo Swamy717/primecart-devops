@@ -145,6 +145,7 @@ Manual functional testing was performed for:
 - Database integration
 - Responsive website design
 
+
 ## DevOps and DevSecOps Roadmap
 
 - [x] Application development
@@ -152,7 +153,9 @@ Manual functional testing was performed for:
 - [x] Manual functional testing
 - [x] Environment-based secret management
 - [x] Local Git repository initialization
-- [ ] GitHub repository integration
+- [x] GitHub repository integration
+- [x] Git branching and merging
+- [x] Pull Request workflow
 - [ ] Docker containerization
 - [ ] CI/CD pipeline automation
 - [ ] Kubernetes orchestration
@@ -161,6 +164,7 @@ Manual functional testing was performed for:
 - [ ] Trivy security scanning
 - [ ] Prometheus monitoring
 - [ ] Grafana dashboards
+
 
 ## Project Status
 
