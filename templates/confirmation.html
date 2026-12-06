@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NovaCart | Order Confirmation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1>NovaCart</h1>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+        </nav>
+    </header>
+
+    <main class="confirmation">
+
+        <div class="success-icon">&#10003;</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>Thank you for shopping with us.</p>
+
+        <div class="order-details">
+
+            <p>Order ID</p>
+            <h2>#{{ order_id }}</h2>
+
+            <p>Total Amount</p>
+            <h2>₹{{ "{:,.0f}".format(total_amount) }}</h2>
+
+        </div>
+
+        <a href="{{ url_for('home') }}"
+           class="continue-button">
+            Continue Shopping
+        </a>
+
+    </main>
+
+    <footer>
+        <p>NovaCart | E-commerce DevOps Project</p>
+        <p>Independent Learning and Portfolio Project</p>
+    </footer>
+
+</body>
+</html>
