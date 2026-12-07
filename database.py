@@ -1,8 +1,18 @@
 
+
 import sqlite3
+import os
 from pathlib import Path
 
-DB_PATH = Path(__file__).with_name("ecommerce.db")
+DB_PATH = Path(
+    os.getenv(
+        "DB_PATH",
+        str(Path(__file__).with_name("ecommerce.db"))
+    )
+)
+
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
 
 def create_database():
     connection = sqlite3.connect(DB_PATH)

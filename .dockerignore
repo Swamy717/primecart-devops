@@ -1,0 +1,35 @@
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Sensitive environment files
+.env
+.env.*
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Git files
+.git/
+.gitignore
+
+# IDE configuration
+.vscode/
+
+# Logs and temporary files
+*.log
+.pytest_cache/
+.coverage
+
+# Windows system files
+Thumbs.db
+Desktop.ini

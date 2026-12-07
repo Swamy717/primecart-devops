@@ -11,7 +11,12 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
 
-DB_PATH = Path(__file__).with_name("ecommerce.db")
+DB_PATH = Path(
+    os.getenv(
+        "DB_PATH",
+        str(Path(__file__).with_name("ecommerce.db"))
+    )
+)
 
 
 def get_products():
