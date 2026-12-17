@@ -47,7 +47,7 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-            - name: Build Docker image
+      - name: Build Docker image
         run: docker build --pull --no-cache -t primecart:ci .
 
       - name: Scan Docker image with Trivy
