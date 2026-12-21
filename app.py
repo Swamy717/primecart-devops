@@ -1,16 +1,21 @@
 
+from prometheus_flask_exporter import PrometheusMetrics
 from flask import Flask, render_template, redirect, url_for, session
 import sqlite3
 from pathlib import Path
-
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
+# Initialize Flask application
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
 
+# Initialize Prometheus monitoring
+metrics = PrometheusMetrics(app, group_by="url_rule")
+
+# Database configuration
 DB_PATH = Path(
     os.getenv(
         "DB_PATH",
@@ -19,6 +24,7 @@ DB_PATH = Path(
 )
 
 
+# Retrieve products from database
 def get_products():
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -31,6 +37,7 @@ def get_products():
     return [dict(product) for product in products]
 
 
+# Homepage
 @app.route("/")
 def home():
     products = get_products()
@@ -63,6 +70,7 @@ def home():
     )
 
 
+# Add products to cart
 @app.route("/add-to-cart/<int:product_id>", methods=["POST"])
 def add_to_cart(product_id):
     products = get_products()
@@ -80,6 +88,7 @@ def add_to_cart(product_id):
     return redirect(url_for("home"))
 
 
+# Checkout and order processing
 @app.route("/checkout", methods=["POST"])
 def checkout():
     cart = session.get("cart", {})
@@ -141,8 +150,6 @@ def checkout():
     )
 
 
-
-
-
+# Start Flask application
 if __name__ == "__main__":
     app.run(debug=os.getenv("FLASK_DEBUG") == "1")
